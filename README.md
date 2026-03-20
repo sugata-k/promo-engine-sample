@@ -21,7 +21,7 @@ Code snippets created for demonstration purpose
     - Failed items are sent as events for eventual consistency
 
 - PromoRepository.cs
-    - Basic atomic behavior achieve by implementing thread limiting
+    - Basic concurrency behavior achieve by implementing thread limiting
 
 - CustomSourceMiddleware.cs
     - Custom middleware created, to add custom header in the request body from map
