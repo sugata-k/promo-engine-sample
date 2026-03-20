@@ -8,16 +8,16 @@ public class PromoService : IPromoService
         // Use Dependency Injection
     }
 
-    public async Task<List<PromotionResult>> ConsumePromotionsAsync(List<OrderRequest> orders)
+    public async Task<List<PromoResult>> ConsumePromotionsAsync(List<OrderRequest> orders)
     {
-        var results = new List<PromotionResult>();
+        var results = new List<PromoResult>();
 
         foreach (var order in orders)
         {
             // Idempotency check
             if (_idempotency.IsProcessed(order.RequestId))
             {
-                results.Add(new PromotionResult(order.OrderId, "Already Processed"));
+                results.Add(new PromoResult(order.OrderId, "Already Processed"));
                 continue;
             }
 
@@ -25,7 +25,7 @@ public class PromoService : IPromoService
 
             if (promo == null || promo.IsConsumed)
             {
-                results.Add(new PromotionResult(order.OrderId, "Invalid or Already Used"));
+                results.Add(new PromoResult(order.OrderId, "Invalid or Already Used"));
                 continue;
             }
             
@@ -34,12 +34,12 @@ public class PromoService : IPromoService
 
             if (success)
             {
-                results.Add(new PromotionResult(order.OrderId, "Success"));
+                results.Add(new PromoResult(order.OrderId, "Success"));
                 _idempotency.MarkProcessed(order.RequestId);
             }
             else
             {
-                results.Add(new PromotionResult(order.OrderId, "Error Consuming Promo"));
+                results.Add(new PromoResult(order.OrderId, "Error Consuming Promo"));
             }
         }
 
